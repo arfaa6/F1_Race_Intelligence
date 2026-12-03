@@ -3,8 +3,8 @@
 An end-to-end Motorsport Business Intelligence and Web Analytics application analyzing **17 Formula 1 seasons (2010–2026)** across **6,464 race outcomes**, **10 competing teams**, and **29 circuits**, built with **Tableau Public** and **Flask**.
 
 ## Project Links
-- **Live Demo Link (Render / PythonAnywhere):** `<PASTE_YOUR_LIVE_DEMO_LINK_HERE>`
-- **GitHub Repository Link:** `<PASTE_YOUR_GITHUB_REPO_LINK_HERE>`
+- **Live Demo Link (Render / PythonAnywhere):** https://f1-race-intelligence-l047.onrender.com/
+- **GitHub Repository Link:** `https://github.com/arfaa6/F1_Race_Intelligence
 - **Tableau Public Interactive Dashboard:** [F1 Race Intelligence Dashboard](https://public.tableau.com/views/F1_Race_Intelligence_17960399093600/F1RaceIntelligence)
 - **Tableau Public 9-Scene Data Story:** [F1 Race Intelligence 9-Scene Story](https://public.tableau.com/views/F1_Race_Intelligence_17960399093600/Story1)
 
