@@ -22,6 +22,7 @@ def index():
         "tableau_dashboard_url": "https://public.tableau.com/views/F1_Race_Intelligence_17960399093600/F1RaceIntelligence",
         "tableau_story_url": "https://public.tableau.com/views/F1_Race_Intelligence_17960399093600/Story1",
         "github_url": "https://github.com/arfaa6/F1_Race_Intelligence",
+        "demo_url": "https://f1-race-intelligence-l047.onrender.com/"
     }
     return render_template("index.html", meta=project_meta)
 
