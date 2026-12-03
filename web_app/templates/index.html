@@ -1,0 +1,456 @@
+<!DOC<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ meta.title }} — Broadcast Analytics Suite</title>
+  <style>
+    :root {
+      --bg-primary: #0b0d10;
+      --bg-surface: #14181f;
+      --bg-card: #191e27;
+      --border-subtle: #28303d;
+      --text-primary: #f8fafc;
+      --text-muted: #9aa5b4;
+      --f1-red: #e10600;
+      --f1-red-hover: #ff1e17;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--f1-red);
+      background-color: #0e1116;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+    }
+
+    .f1-badge {
+      background-color: var(--f1-red);
+      color: #ffffff;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--f1-red);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 780px;
+      font-size: 1.05rem;
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 5px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .btn-primary {
+      background-color: var(--f1-red);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--f1-red-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      border-color: #465266;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 3px solid var(--f1-red);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .kpi-label {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-top: 6px;
+      color: #ffffff;
+    }
+
+    .section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 820px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .info-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .embed-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <div class="brand">
+        <span class="f1-badge">F1</span>
+        <span>{{ meta.title }}</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#controls">Controls &amp; Architecture</a>
+        <a href="#dashboard">Interactive Dashboard</a>
+        <a href="#story">9-Scene Story</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1><span>FORMULA 1</span> RACE INTELLIGENCE</h1>
+      <p>{{ meta.subtitle }}. Built across {{ meta.sheets_count }} relational sheets ({{ meta.total_rows }} rows, {{ meta.columns_count }} validated columns) with {{ meta.visualizations_count }} visualizations and a {{ meta.story_scenes_count }}-scene narrative story.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#dashboard">View Dashboard</a>
+        <a class="btn btn-secondary" href="#story">Explore 9-Scene Story</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Seasons in Play</div>
+          <div class="kpi-value">{{ meta.seasons }}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Race Outcomes Logged</div>
+          <div class="kpi-value">{{ meta.race_outcomes }}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Competing Teams</div>
+          <div class="kpi-value">{{ meta.teams }}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Circuits Showcased</div>
+          <div class="kpi-value">{{ meta.circuits }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview" class="section">
+    <div class="container">
+      <h2 class="section-title">Intelligence Dimensions &amp; Stakeholder Scenarios</h2>
+      <p class="section-subtitle">Designed for team performance strategists, motorsport broadcast analysts, and technical regulation analysts evaluating championship trajectories, reliability, and tyre strategy.</p>
+      <div class="cards-grid">
+        <div class="info-card">
+          <h3>Championship &amp; Team Performance</h3>
+          <p>Tracks constructor points, season-by-season championship trends, and driver leaderboards across 17 seasons.</p>
+        </div>
+        <div class="info-card">
+          <h3>Reliability &amp; DNF Analysis</h3>
+          <p>Breaks down retirements by DNF reason (engine, hydraulics, mechanical, brake failure, gearbox, collision) across teams and circuits.</p>
+        </div>
+        <div class="info-card">
+          <h3>Tyre &amp; Circuit Strategy</h3>
+          <p>Evaluates starting tyre compounds (Soft, Medium, Hard, Intermediate), circuit participation, and podium distributions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls" class="section">
+    <div class="container">
+      <h2 class="section-title">Global Controls &amp; Data Model</h2>
+      <p class="section-subtitle">Connected via Tableau extract mode across <code>circuits</code>, <code>race_results</code>, <code>championship_standings</code>, <code>lap_intelligence</code>, and <code>qualifying_results</code>.</p>
+      <div class="cards-grid">
+        <div class="info-card">
+          <h3>DNF Reason Filter</h3>
+          <p>Global dropdown filter isolating specific failure causes across reliability and race outcome views.</p>
+        </div>
+        <div class="info-card">
+          <h3>Year of Race Date Filter</h3>
+          <p>Season-range filter allowing single-year inspection or multi-season comparison from 2010 to 2026.</p>
+        </div>
+        <div class="info-card">
+          <h3>Top N Parameter (Default: {{ meta.default_top_n }})</h3>
+          <p>Dynamic integer parameter controlling how many top drivers/entries appear on leaderboard views.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dashboard" class="section">
+    <div class="container">
+      <h2 class="section-title">Interactive Tableau Dashboard</h2>
+      <p class="section-subtitle">All 9 visualizations unified with global DNF Reason, Year of Race Date, and Top N Parameter controls.</p>
+      <div class="embed-box">
+        <div class='tableauPlaceholder' id='viz1796039966332' style='position: relative'>
+          <noscript>
+            <a href='#'>
+              <img alt='F1 Race Intelligence ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;F1&#47;F1_Race_Intelligence_17960399093600&#47;F1RaceIntelligence&#47;1_rss.png' style='border: none' />
+            </a>
+          </noscript>
+          <object class='tableauViz' style='display:none;'>
+            <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+            <param name='embed_code_version' value='3' />
+            <param name='site_root' value='' />
+            <param name='name' value='F1_Race_Intelligence_17960399093600&#47;F1RaceIntelligence' />
+            <param name='tabs' value='no' />
+            <param name='toolbar' value='yes' />
+            <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;F1&#47;F1_Race_Intelligence_17960399093600&#47;F1RaceIntelligence&#47;1.png' />
+            <param name='animate_transition' value='yes' />
+            <param name='display_static_image' value='yes' />
+            <param name='display_spinner' value='yes' />
+            <param name='display_overlay' value='yes' />
+            <param name='display_count' value='yes' />
+            <param name='language' value='en-US' />
+            <param name='filter' value='publish=yes' />
+          </object>
+        </div>
+        <script type='text/javascript'>
+          var divElement = document.getElementById('viz1796039966332');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          if (divElement.offsetWidth > 800) {
+            vizElement.style.minWidth = '1400px';
+            vizElement.style.maxWidth = '1520px';
+            vizElement.style.width = '100%';
+            vizElement.style.minHeight = '877px';
+            vizElement.style.maxHeight = '887px';
+            vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+          } else if (divElement.offsetWidth > 500) {
+            vizElement.style.minWidth = '1400px';
+            vizElement.style.maxWidth = '1520px';
+            vizElement.style.width = '100%';
+            vizElement.style.minHeight = '877px';
+            vizElement.style.maxHeight = '887px';
+            vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+          } else {
+            vizElement.style.width = '100%';
+            vizElement.style.height = '1527px';
+          }
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <section id="story" class="section">
+    <div class="container">
+      <h2 class="section-title">Formula 1 Race Intelligence: 9-Scene Data Story</h2>
+      <p class="section-subtitle">Walks step-by-step from global KPIs and geographic driver distribution through reliability, leaderboards, team rankings, season trends, tyre compounds, country participation, and podiums.</p>
+      <div class="embed-box">
+        <div class='tableauPlaceholder' id='viz1796211371362' style='position: relative'>
+          <noscript>
+            <a href='#'>
+              <img alt='Story 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;F1&#47;F1_Race_Intelligence_17960399093600&#47;Story1&#47;1_rss.png' style='border: none' />
+            </a>
+          </noscript>
+          <object class='tableauViz' style='display:none;'>
+            <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+            <param name='embed_code_version' value='3' />
+            <param name='site_root' value='' />
+            <param name='name' value='F1_Race_Intelligence_17960399093600&#47;Story1' />
+            <param name='tabs' value='no' />
+            <param name='toolbar' value='yes' />
+            <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;F1&#47;F1_Race_Intelligence_17960399093600&#47;Story1&#47;1.png' />
+            <param name='animate_transition' value='yes' />
+            <param name='display_static_image' value='yes' />
+            <param name='display_spinner' value='yes' />
+            <param name='display_overlay' value='yes' />
+            <param name='display_count' value='yes' />
+            <param name='language' value='en-US' />
+            <param name='filter' value='publish=yes' />
+          </object>
+        </div>
+        <script type='text/javascript'>
+          var divElement = document.getElementById('viz1796211371362');
+          var vizElement = divElement.getElementsByTagName('object')[0];
+          vizElement.style.width = '1016px';
+          vizElement.style.height = '991px';
+          var scriptElement = document.createElement('script');
+          scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+          vizElement.parentNode.insertBefore(scriptElement, vizElement);
+        </script>
+      </div>
+    </div>
+  </section>
+
+  <section id="resources" class="section">
+    <div class="container">
+      <h2 class="section-title">Project Resources &amp; Links</h2>
+      <p class="section-subtitle">Direct links to the published Tableau Public views and source code repository.</p>
+      <div class="cards-grid">
+        <div class="info-card">
+          <h3>Tableau Public Dashboard</h3>
+          <p>Open the standalone interactive dashboard on Tableau Public.</p>
+          <a class="btn btn-secondary" href="{{ meta.tableau_dashboard_url }}" target="_blank" rel="noopener noreferrer">Open Dashboard</a>
+        </div>
+        <div class="info-card">
+          <h3>Tableau Public 9-Scene Story</h3>
+          <p>Open the full 9-scene narrative presentation on Tableau Public.</p>
+          <a class="btn btn-secondary" href="{{ meta.tableau_story_url }}" target="_blank" rel="noopener noreferrer">Open 9-Scene Story</a>
+        </div>
+        <div class="info-card">
+          <h3>GitHub Repository</h3>
+          <p>Browse project files, documentation, and Flask application code.</p>
+          <a class="btn btn-secondary" href="{{ meta.github_url }}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container nav-row">
+      <span>{{ meta.title }} — Flask &amp; Tableau Public Integration</span>
+      <span>Data Scope: 2010–2026 ({{ meta.race_outcomes }} Race Outcomes)</span>
+    </div>
+  </footer>
+</body>
+</html>
