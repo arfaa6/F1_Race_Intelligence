@@ -27,6 +27,7 @@ An end-to-end Motorsport Business Intelligence and Web Analytics application ana
 ```text
 F1_Race_Intelligence/
 ├── data/
+├── templete/
 ├── tableau/
 ├── web_app/
 │   ├── app.py
